@@ -1,7 +1,7 @@
 export type Lang = 'id' | 'en';
 
 const id = {
-  'app.name': 'Dieline AI Converter',
+  'app.name': 'Meja Gambar',
   'app.tagline': 'Gambar teknik karton menjadi dieline vektor',
   'app.principle': 'AI hanya membaca angka. Geometri digambar oleh kode.',
   'nav.lang': 'EN',
@@ -179,7 +179,7 @@ const id = {
 type Dictionary = Record<keyof typeof id, string>;
 
 const en: Dictionary = {
-  'app.name': 'Dieline AI Converter',
+  'app.name': 'Meja Gambar',
   'app.tagline': 'Carton technical drawings into clean vector dielines',
   'app.principle': 'The model only reads numbers. Code draws the geometry.',
   'nav.lang': 'ID',

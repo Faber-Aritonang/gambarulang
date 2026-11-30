@@ -368,7 +368,7 @@ export function buildDielineSvg(
   ];
 
   const metadata = {
-    generator: 'Dieline AI Converter',
+    generator: 'Meja Gambar',
     unit: 'mm',
     boxType: spec.boxType,
     width: geometry.width,

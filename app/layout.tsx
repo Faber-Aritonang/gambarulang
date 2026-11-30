@@ -17,7 +17,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Dieline AI Converter — gambar teknik karton jadi dieline vektor',
+  title: 'Meja Gambar — gambar teknik karton jadi dieline vektor',
   description:
     'Unggah foto atau scan gambar teknik karton RSC, tinjau parameternya, lalu unduh dieline vektor SVG, PDF, DXF, dan PNG.',
 };

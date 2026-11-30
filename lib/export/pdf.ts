@@ -110,8 +110,8 @@ export async function buildDielinePdf(
     margin: 0,
     info: {
       Title: spec.titleBlock.title || 'RSC dieline',
-      Author: 'Dieline AI Converter',
-      Creator: 'Dieline AI Converter',
+      Author: 'Meja Gambar',
+      Creator: 'Meja Gambar',
       Subject: 'Carton box dieline, units in millimetres',
     },
   });

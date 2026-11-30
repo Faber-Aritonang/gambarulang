@@ -1,8 +1,8 @@
-# Dieline AI Converter
+# Meja Gambar
 
 Webapp untuk mengubah foto atau scan gambar teknik karton (RSC) menjadi dieline vektor yang bersih. AI hanya **membaca** angka dari gambar; geometri selalu digambar oleh generator parametrik di `lib/geometry`, sehingga hasilnya presisi, simetris, deterministik, dan bisa diedit.
 
-Versi 1.0 — mengikuti PRD "Dieline AI Converter" (27 November 2026).
+Versi 1.0 — mengikuti PRD "Dieline AI Converter" (27 November 2026); nama produk tetap **Meja Gambar**.
 
 ## Jalankan
 
