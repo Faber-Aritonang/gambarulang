@@ -11,15 +11,15 @@ const sans = IBM_Plex_Sans({
 
 const mono = IBM_Plex_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '500', '600'],
   variable: '--font-mono',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Meja Gambar, gambar teknik jadi PDF vektor',
+  title: 'Dieline AI Converter — gambar teknik karton jadi dieline vektor',
   description:
-    'Unggah gambar teknik dari DWG, DXF, PSD, AI, PDF, SVG, atau gambar raster, lalu unduh ulang sebagai PDF vektor A3.',
+    'Unggah foto atau scan gambar teknik karton RSC, tinjau parameternya, lalu unduh dieline vektor SVG, PDF, DXF, dan PNG.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

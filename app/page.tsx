@@ -1,5 +1,10 @@
-import { Workspace } from '@/components/workspace';
+import { LangProvider } from '@/components/lang-provider';
+import { UploadView } from '@/components/upload-view';
 
-export default function Page() {
-  return <Workspace />;
+export default function HomePage() {
+  return (
+    <LangProvider>
+      <UploadView />
+    </LangProvider>
+  );
 }

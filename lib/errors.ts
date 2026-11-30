@@ -2,50 +2,67 @@ export type ErrorCode =
   | 'NO_FILE'
   | 'FILE_TOO_LARGE'
   | 'UNSUPPORTED_FORMAT'
-  | 'PARSE_FAILED'
-  | 'RASTER_TOOL_MISSING'
-  | 'DWG_PARSE_FAILED'
+  | 'PREPROCESS_FAILED'
+  | 'JOB_NOT_FOUND'
+  | 'JOB_EXPIRED'
+  | 'JOB_BUSY'
+  | 'SPEC_INVALID'
+  | 'BOX_UNSUPPORTED'
   | 'AI_NOT_CONFIGURED'
   | 'AI_REQUEST_FAILED'
-  | 'AI_INVALID_SVG'
-  | 'SVG_RENDER_FAILED'
-  | 'TRACE_FAILED'
-  | 'PDF_FAILED'
+  | 'AI_INVALID_OUTPUT'
+  | 'AI_VISION_UNSUPPORTED'
+  | 'EXPORT_FAILED'
+  | 'RATE_LIMITED'
   | 'INTERNAL';
 
 export class AppError extends Error {
   code: ErrorCode;
-  hint?: string;
   status: number;
+  params?: Record<string, string | number>;
 
-  constructor(code: ErrorCode, message: string, hint?: string, status = 400) {
+  constructor(
+    code: ErrorCode,
+    message: string,
+    status = 400,
+    params?: Record<string, string | number>,
+  ) {
     super(message);
+    this.name = 'AppError';
     this.code = code;
-    this.hint = hint;
     this.status = status;
+    this.params = params;
   }
 }
 
-export function toErrorPayload(error: unknown) {
+export type ErrorPayload = {
+  ok: false;
+  error: {
+    code: ErrorCode;
+    message: string;
+    params?: Record<string, string | number>;
+  };
+};
+
+export function toErrorResponse(error: unknown): { status: number; body: ErrorPayload } {
   if (error instanceof AppError) {
     return {
       status: error.status,
       body: {
-        ok: false as const,
-        error: { code: error.code, message: error.message, hint: error.hint },
+        ok: false,
+        error: { code: error.code, message: error.message, params: error.params },
       },
     };
   }
 
-  console.error('[generate] unexpected error', error);
+  console.error('[dieline] unexpected error', error);
   return {
     status: 500,
     body: {
-      ok: false as const,
+      ok: false,
       error: {
-        code: 'INTERNAL' as const,
-        message: 'Proses berhenti karena kesalahan internal.',
-        hint: 'Coba lagi dengan berkas lain. Kalau tetap gagal, periksa log server.',
+        code: 'INTERNAL',
+        message: 'The process stopped because of an internal error.',
       },
     },
   };

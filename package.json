@@ -1,31 +1,31 @@
 {
-  "name": "meja-gambar",
-  "version": "0.1.0",
+  "name": "dieline-ai-converter",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@mlightcad/libredwg-web": "^0.9.3",
-    "@napi-rs/canvas": "^1.2.0",
-    "ag-psd": "^34.2.3",
-    "dxf": "^5.3.1",
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "dxf-writer": "^1.18.4",
     "next": "^15.5.0",
     "pdfkit": "^0.21.0",
-    "potrace": "^2.1.8",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sharp": "^0.35.5",
-    "svg-to-pdfkit": "^0.1.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/pdfkit": "^0.17.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2"
   }
 }

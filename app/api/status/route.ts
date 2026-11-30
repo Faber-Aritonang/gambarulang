@@ -1,14 +1,23 @@
-import { ACCEPTED_EXTENSIONS, MAX_UPLOAD_BYTES, publicAiStatus } from '@/lib/config';
+import { NextResponse } from 'next/server';
+import { readAiConfig } from '@/lib/ai';
+import { LIMITS } from '@/lib/geometry/config';
 import type { StatusResponse } from '@/lib/api-types';
 
 export const runtime = 'nodejs';
 
 export async function GET() {
-  const payload: StatusResponse = {
-    ai: publicAiStatus(),
-    formats: [...ACCEPTED_EXTENSIONS],
-    maxBytes: MAX_UPLOAD_BYTES,
+  const config = readAiConfig();
+  const body: StatusResponse = {
+    ok: true,
+    ai: {
+      configured: Boolean(config.apiKey),
+      model: config.model,
+      secondPass: config.secondPass,
+    },
+    limits: {
+      maxBytes: LIMITS.maxUploadBytes,
+      ttlHours: Math.round(LIMITS.jobTtlMs / 3_600_000),
+    },
   };
-
-  return Response.json(payload, { headers: { 'cache-control': 'no-store' } });
+  return NextResponse.json(body);
 }
